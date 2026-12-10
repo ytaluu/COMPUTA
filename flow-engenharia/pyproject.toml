@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voltflow"
+version = "0.1.0"
+description = "Workbench em Python para induzir, proteger e medir o estado de flow na Engenharia Elétrica."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+voltflow = "voltflow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
