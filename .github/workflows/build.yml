@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main, master ]
 
+env:
+  PYTHONUTF8: "1"
+
 jobs:
   build:
     strategy:
