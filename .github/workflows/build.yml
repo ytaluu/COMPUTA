@@ -43,6 +43,9 @@ jobs:
         working-directory: flow-engenharia
         run: |
           copy ..\app.py src\voltflow\app.py
+          copy ..\hud.py src\voltflow\ui\hud.py
+          copy ..\web.py src\voltflow\ui\web.py
+          copy ..\web_assets.py src\voltflow\ui\web_assets.py
           python -m PyInstaller --noconfirm --clean --onefile --windowed --name VoltFlow --paths src --hidden-import voltflow.app --hidden-import voltflow.ui.hud --hidden-import voltflow.ui.web --hidden-import tkinter ../run_voltflow.py
 
       - name: Build macOS
@@ -50,6 +53,9 @@ jobs:
         working-directory: flow-engenharia
         run: |
           cp ../app.py src/voltflow/app.py
+          cp ../hud.py src/voltflow/ui/hud.py
+          cp ../web.py src/voltflow/ui/web.py
+          cp ../web_assets.py src/voltflow/ui/web_assets.py
           python -m PyInstaller --noconfirm --clean --onedir --windowed --name VoltFlow --paths src --hidden-import voltflow.app --hidden-import voltflow.ui.hud --hidden-import voltflow.ui.web --hidden-import tkinter ../run_voltflow.py
           cd dist && zip -r VoltFlow-mac.zip VoltFlow.app
 
