@@ -1,0 +1,42 @@
+name: Construir app VoltFlow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyinstaller
+      - name: Testes
+        working-directory: flow-engenharia
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests
+      - name: Build Windows
+        if: runner.os == 'Windows'
+        working-directory: flow-engenharia
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name VoltFlow --paths src --hidden-import voltflow.ui.hud --hidden-import tkinter run_voltflow.py
+      - name: Build macOS
+        if: runner.os == 'macOS'
+        working-directory: flow-engenharia
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name VoltFlow --paths src --hidden-import voltflow.ui.hud --hidden-import tkinter run_voltflow.py
+          ditto -c -k --keepParent dist/VoltFlow.app dist/VoltFlow-mac.zip
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: VoltFlow-Windows
+          path: flow-engenharia/dist/VoltFlow.exe
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
+        with:
+          name: VoltFlow-Mac
+          path: flow-engenharia/dist/VoltFlow-mac.zip
