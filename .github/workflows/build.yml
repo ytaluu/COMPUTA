@@ -42,13 +42,15 @@ jobs:
         if: matrix.os == 'windows-latest'
         working-directory: flow-engenharia
         run: |
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name VoltFlow --paths src --hidden-import voltflow.ui.hud --hidden-import tkinter ../run_voltflow.py
+          copy ..\app.py src\voltflow\app.py
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name VoltFlow --paths src --hidden-import voltflow.app --hidden-import voltflow.ui.hud --hidden-import voltflow.ui.web --hidden-import tkinter ../run_voltflow.py
 
       - name: Build macOS
         if: matrix.os == 'macos-latest'
         working-directory: flow-engenharia
         run: |
-          python -m PyInstaller --noconfirm --clean --onedir --windowed --name VoltFlow --paths src --hidden-import voltflow.ui.hud --hidden-import tkinter ../run_voltflow.py
+          cp ../app.py src/voltflow/app.py
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name VoltFlow --paths src --hidden-import voltflow.app --hidden-import voltflow.ui.hud --hidden-import voltflow.ui.web --hidden-import tkinter ../run_voltflow.py
           cd dist && zip -r VoltFlow-mac.zip VoltFlow.app
 
       - name: Enviar Artifact Windows
